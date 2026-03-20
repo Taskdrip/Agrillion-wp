@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "For page transitions and smooth UI animations"
+  "recharts": "For dashboard statistics and visual charts"
+  "react-hook-form": "For form state management"
+  "@hookform/resolvers": "For Zod schema validation integration"
+  "zod": "For form validation schemas"
+  "date-fns": "For formatting dates in tables and cards"
+  "jwt-decode": "For parsing user roles from the auth token"
+  "clsx": "Utility for constructing className conditionally"
+  "tailwind-merge": "Utility to merge tailwind classes safely"
+  "lucide-react": "For beautiful consistent icons"
+
+images:
+  - path: "artifacts/agrillion-global/public/images/hero-bg.png"
+    description: "Dark premium corporate abstract geometric background with subtle deep green and gold gradients, high contrast, elegant"
+    aspect_ratio: "16:9"
+  - path: "artifacts/agrillion-global/public/images/auth-bg.png"
+    description: "Abstract dark luxury background with soft gold light leaks and subtle grid texture, sophisticated"
+    aspect_ratio: "16:9"
+
+notes:
+  - Global fetch interceptor will automatically attach the JWT token from localStorage to API requests.
+  - Assuming generated hooks are available via `@workspace/api-client-react`.

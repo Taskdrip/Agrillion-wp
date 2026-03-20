@@ -1,22 +1,33 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Agrillion Global API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: users
+    description: User management
+  - name: commodities
+    description: Commodity listings
+  - name: rfqs
+    description: Request for Quote operations
+  - name: procurement
+    description: Procurement request operations
+  - name: contacts
+    description: Contact form and leads
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,7 +35,369 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current user info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all users (admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete a user (admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /commodities:
+    get:
+      operationId: listCommodities
+      tags: [commodities]
+      summary: List all commodities
+      responses:
+        "200":
+          description: List of commodities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Commodity"
+    post:
+      operationId: createCommodity
+      tags: [commodities]
+      summary: Create a commodity listing
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCommodityRequest"
+      responses:
+        "201":
+          description: Commodity created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Commodity"
+
+  /commodities/{id}:
+    put:
+      operationId: updateCommodity
+      tags: [commodities]
+      summary: Update a commodity listing (admin/supplier)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCommodityRequest"
+      responses:
+        "200":
+          description: Commodity updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Commodity"
+    delete:
+      operationId: deleteCommodity
+      tags: [commodities]
+      summary: Delete a commodity listing (admin/supplier)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Commodity deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /rfqs:
+    get:
+      operationId: listRfqs
+      tags: [rfqs]
+      summary: List RFQs (admin sees all, buyer sees own)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of RFQs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Rfq"
+    post:
+      operationId: createRfq
+      tags: [rfqs]
+      summary: Submit a new RFQ
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRfqRequest"
+      responses:
+        "201":
+          description: RFQ created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rfq"
+
+  /rfqs/{id}/status:
+    put:
+      operationId: updateRfqStatus
+      tags: [rfqs]
+      summary: Update RFQ status (admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStatusRequest"
+      responses:
+        "200":
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rfq"
+
+  /procurement:
+    get:
+      operationId: listProcurement
+      tags: [procurement]
+      summary: List procurement requests
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of procurement requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProcurementRequest"
+    post:
+      operationId: createProcurement
+      tags: [procurement]
+      summary: Submit a procurement request
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProcurementRequest"
+      responses:
+        "201":
+          description: Procurement request created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcurementRequest"
+
+  /procurement/{id}/status:
+    put:
+      operationId: updateProcurementStatus
+      tags: [procurement]
+      summary: Update procurement request status (admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStatusRequest"
+      responses:
+        "200":
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcurementRequest"
+
+  /contacts:
+    get:
+      operationId: listContacts
+      tags: [contacts]
+      summary: List contact submissions (admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contact"
+    post:
+      operationId: createContact
+      tags: [contacts]
+      summary: Submit contact form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContactRequest"
+      responses:
+        "201":
+          description: Contact submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
     HealthStatus:
       type: object
@@ -34,3 +407,319 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+
+    RegisterRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 6
+        role:
+          type: string
+          enum: [buyer, supplier]
+      required:
+        - name
+        - email
+        - password
+        - role
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+      required:
+        - token
+        - user
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [admin, buyer, supplier]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - role
+        - createdAt
+
+    Commodity:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        pricePerTon:
+          type: string
+        quantity:
+          type: string
+        location:
+          type: string
+        imageUrl:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, pending]
+        supplierId:
+          type: integer
+        supplierName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - description
+        - pricePerTon
+        - quantity
+        - location
+        - status
+        - createdAt
+
+    CreateCommodityRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        pricePerTon:
+          type: string
+        quantity:
+          type: string
+        location:
+          type: string
+        imageUrl:
+          type: string
+      required:
+        - name
+        - description
+        - pricePerTon
+        - quantity
+        - location
+
+    UpdateCommodityRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        pricePerTon:
+          type: string
+        quantity:
+          type: string
+        location:
+          type: string
+        imageUrl:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, pending]
+
+    Rfq:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        userName:
+          type: string
+        product:
+          type: string
+        quantity:
+          type: string
+        destination:
+          type: string
+        budget:
+          type: string
+        status:
+          type: string
+          enum: [pending, reviewed, approved, rejected]
+        notes:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - userId
+        - product
+        - quantity
+        - destination
+        - budget
+        - status
+        - createdAt
+
+    CreateRfqRequest:
+      type: object
+      properties:
+        product:
+          type: string
+        quantity:
+          type: string
+        destination:
+          type: string
+        budget:
+          type: string
+      required:
+        - product
+        - quantity
+        - destination
+        - budget
+
+    ProcurementRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        userName:
+          type: string
+        product:
+          type: string
+        specifications:
+          type: string
+        budget:
+          type: string
+        deliveryCountry:
+          type: string
+        status:
+          type: string
+          enum: [pending, reviewed, approved, rejected]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - userId
+        - product
+        - specifications
+        - budget
+        - deliveryCountry
+        - status
+        - createdAt
+
+    CreateProcurementRequest:
+      type: object
+      properties:
+        product:
+          type: string
+        specifications:
+          type: string
+        budget:
+          type: string
+        deliveryCountry:
+          type: string
+      required:
+        - product
+        - specifications
+        - budget
+        - deliveryCountry
+
+    UpdateStatusRequest:
+      type: object
+      properties:
+        status:
+          type: string
+        notes:
+          type: string
+      required:
+        - status
+
+    Contact:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        company:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - message
+        - createdAt
+
+    CreateContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        company:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+      required:
+        - name
+        - email
+        - message

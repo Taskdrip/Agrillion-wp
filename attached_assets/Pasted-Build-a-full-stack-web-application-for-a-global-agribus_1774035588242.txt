@@ -1,0 +1,137 @@
+Build a full-stack web application for a global agribusiness company called “Agrillion Global LLC”.
+
+Tech Stack:
+- Frontend: React (with Tailwind CSS)
+- Backend: Node.js (Express)
+- Database: PostgreSQL (or SQLite for MVP)
+- Authentication: JWT-based login system
+- Deployment-ready structure
+
+App Purpose:
+Agrillion Global is a commodity trading, procurement, import/export, and consultancy company. The platform should allow global buyers, suppliers, and partners to interact with the company.
+
+CORE FEATURES:
+
+1. LANDING WEBSITE (Public Pages)
+- Modern premium homepage
+- Sections:
+  - Hero (Global Agriculture & Trade positioning)
+  - About Company
+  - Services:
+    - Commodity Trading
+    - Procurement & Sourcing
+    - Import & Export
+    - Consultancy
+  - Global Reach section
+  - Contact form
+
+2. USER AUTH SYSTEM
+- Signup/Login (Email + Password)
+- Roles:
+  - Admin
+  - Buyer
+  - Supplier
+- Dashboard redirect after login
+
+3. DASHBOARD (Role-based)
+
+Admin Dashboard:
+- View all users
+- Manage commodity listings
+- View incoming requests
+- Approve/reject supplier submissions
+
+Buyer Dashboard:
+- Browse available commodities
+- Submit “Request for Quote (RFQ)”
+- View request status
+
+Supplier Dashboard:
+- Upload product listings (e.g. cocoa, cashew, sesame)
+- Add:
+  - Product name
+  - Quantity
+  - Price per ton
+  - Location
+- Track submissions
+
+4. COMMODITY MARKETPLACE
+- List commodities:
+  - Cocoa
+  - Cashew
+  - Sesame
+  - Ginger
+  - Palm Oil
+- Each listing should have:
+  - Image
+  - Description
+  - Price indication
+  - “Request Quote” button
+
+5. RFQ SYSTEM (IMPORTANT)
+- Buyers can submit:
+  - Product needed
+  - Quantity
+  - Destination country
+  - Budget
+- Store in database
+- Admin can view/respond
+
+6. PROCUREMENT REQUEST SYSTEM
+- Form where users can request:
+  - Machinery
+  - Equipment
+- Fields:
+  - Product name
+  - Specifications
+  - Budget
+  - Delivery country
+
+7. CONTACT & LEAD CAPTURE
+- Contact form
+- Save leads in database
+
+8. ADMIN PANEL (CORE CONTROL)
+- Manage:
+  - Users
+  - Listings
+  - RFQs
+  - Procurement requests
+
+9. DATABASE STRUCTURE
+
+Tables:
+- users (id, name, email, password, role)
+- commodities (id, name, description, price, quantity, supplier_id)
+- rfqs (id, user_id, product, quantity, destination, budget, status)
+- procurement_requests (id, user_id, product, specs, budget, country)
+- contacts (id, name, email, message)
+
+10. UI DESIGN REQUIREMENTS
+- Dark modern theme (black/gray + green accent)
+- Clean corporate look
+- Responsive design
+- Dashboard cards and tables
+- Premium feel (like a global company)
+
+11. EXTRA FEATURES (IF POSSIBLE)
+- Email notification (mock or basic)
+- File upload for suppliers (optional)
+- Status tracking for requests
+
+12. SECURITY
+- Hash passwords (bcrypt)
+- Protect routes using JWT
+- Role-based access control
+
+13. FINAL OUTPUT
+- Fully working app
+- Clear folder structure:
+  - /client (React frontend)
+  - /server (Express backend)
+- Instructions to run locally
+
+Goal:
+This MVP should simulate a real global commodity trading platform where buyers, suppliers, and the company interact efficiently.
+
+Make the code clean, scalable, and easy to expand later into a full SaaS platform.
