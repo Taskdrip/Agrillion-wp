@@ -13,6 +13,8 @@ import PrivacyPolicy from "@/pages/public/privacy-policy";
 import TermsAndConditions from "@/pages/public/terms-and-conditions";
 import Blog from "@/pages/public/blog";
 import BlogArticle from "@/pages/public/blog-article";
+import ServicesPage from "@/pages/public/services";
+import Disclaimer from "@/pages/public/disclaimer";
 import Login from "@/pages/auth/login";
 import Register from "@/pages/auth/register";
 import DashboardIndex from "@/pages/dashboard/index";
@@ -39,6 +41,8 @@ function Router() {
       <Route path="/terms-and-conditions" component={TermsAndConditions} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/:slug" component={BlogArticle} />
+      <Route path="/services" component={ServicesPage} />
+      <Route path="/disclaimer" component={Disclaimer} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       

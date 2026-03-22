@@ -13,7 +13,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
     { name: "Home", path: "/" },
     { name: "Marketplace", path: "/marketplace" },
     { name: "About", path: "/#about" },
-    { name: "Services", path: "/#services" },
+    { name: "Services", path: "/services" },
     { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/#contact" },
   ];
@@ -125,7 +125,8 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
               <li><Link href="/marketplace" className="hover:text-accent transition-colors">Marketplace</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors">Services</Link></li>
+              <li><Link href="/services" className="hover:text-accent transition-colors">Services</Link></li>
+              <li><Link href="/blog" className="hover:text-accent transition-colors">Blog</Link></li>
             </ul>
           </div>
           <div>
@@ -139,9 +140,10 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         </div>
         <div className="container mx-auto px-4 mt-8 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <span>© {new Date().getFullYear()} Agrillion Global LLC. All rights reserved.</span>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-6">
             <Link href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms &amp; Conditions</Link>
+            <Link href="/disclaimer" className="hover:text-accent transition-colors">Disclaimer</Link>
           </div>
         </div>
       </footer>
