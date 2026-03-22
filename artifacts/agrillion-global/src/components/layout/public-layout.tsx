@@ -24,7 +24,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <Link href="/" className="flex items-center gap-3 group">
             <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Agrillion Global" className="h-12 w-auto object-contain" />
             <span className="font-display font-bold text-xl tracking-wide hidden sm:block">
-              Agrillion <span className="text-accent">Global</span>
+              <span className="text-primary">Agrillion</span> <span className="text-accent">Global</span>
             </span>
           </Link>
 
