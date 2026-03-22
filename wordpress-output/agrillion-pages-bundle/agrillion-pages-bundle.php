@@ -1,0 +1,49 @@
+<?php
+/**
+ * Plugin Name:  Agrillion Pages Bundle
+ * Plugin URI:   https://agrillionglobal.com
+ * Description:  Complete self-contained page bundle for Agrillion Global LLC. Creates and renders every page of the web app — Home, About, Services, Marketplace, Contact, Blog, Disclaimer, Privacy Policy, Terms — with a built-in visual editor for all text content and images.
+ * Version:      1.0.0
+ * Author:       Agrillion Global LLC
+ * Author URI:   https://agrillionglobal.com
+ * License:      GPL-2.0+
+ * Text Domain:  agrillion-pages
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+define( 'APB_VERSION',  '1.0.0' );
+define( 'APB_DIR',      plugin_dir_path( __FILE__ ) );
+define( 'APB_URI',      plugin_dir_url(  __FILE__ ) );
+define( 'APB_FILE',     __FILE__ );
+define( 'APB_OPTION',   'agrillion_page_content' );
+
+/* ── INCLUDES ─────────────────────────────────────────────── */
+require_once APB_DIR . 'includes/class-defaults.php';
+require_once APB_DIR . 'includes/class-page-setup.php';
+require_once APB_DIR . 'includes/class-renderer.php';
+require_once APB_DIR . 'admin/class-admin-editor.php';
+
+/* ── ACTIVATION ───────────────────────────────────────────── */
+register_activation_hook( __FILE__, 'apb_activate' );
+function apb_activate() {
+    APB_Page_Setup::create_all_pages();
+    flush_rewrite_rules();
+}
+
+/* ── INIT ─────────────────────────────────────────────────── */
+add_action( 'plugins_loaded', function () {
+    new APB_Renderer();
+    if ( is_admin() ) new APB_Admin_Editor();
+} );
+
+/* ── ASSETS ───────────────────────────────────────────────── */
+add_action( 'wp_enqueue_scripts', function () {
+    wp_enqueue_style(  'apb-bundle', APB_URI . 'assets/css/bundle.css', [], APB_VERSION );
+    wp_enqueue_script( 'apb-bundle', APB_URI . 'assets/js/bundle.js',   [], APB_VERSION, true );
+    wp_localize_script( 'apb-bundle', 'apbVars', [
+        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+        'nonce'   => wp_create_nonce( 'agrillion_nonce' ),
+        'homeUrl' => home_url(),
+    ]);
+} );

@@ -1,0 +1,177 @@
+/* Agrillion Pages Bundle — Admin Visual Editor Styles */
+
+/* ── WRAP ──────────────────────────────────────────────── */
+.apb-editor-wrap { margin: 0; max-width: 100%; }
+
+/* ── HEADER ────────────────────────────────────────────── */
+.apb-editor-header {
+  background: linear-gradient(135deg, #052e16 0%, #0a1a0d 100%);
+  border-bottom: 2px solid #22c55e33;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: -20px -20px 0 -20px;
+}
+.apb-logo { display: flex; align-items: center; gap: 6px; }
+.apb-logo-a { color: #22c55e; font-family: Georgia, serif; font-weight: 700; font-size: 22px; }
+.apb-logo-g { color: #d4af37; font-family: Georgia, serif; font-weight: 700; font-size: 22px; }
+.apb-editor-header h1 { color: #f1f5f9; font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 0; }
+.apb-editor-header > *:last-child { margin-left: auto; }
+
+/* ── NOTICE ────────────────────────────────────────────── */
+.apb-notice {
+  padding: 13px 18px;
+  border-radius: 8px;
+  margin: 20px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.apb-notice-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* ── BODY LAYOUT ───────────────────────────────────────── */
+.apb-editor-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  margin: 20px -20px 0 -20px;
+  border-top: 1px solid #e2e8f0;
+  min-height: calc(100vh - 160px);
+}
+
+/* ── PAGE TABS NAV ─────────────────────────────────────── */
+.apb-page-tabs {
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 32px;
+  align-self: start;
+}
+.apb-page-tab {
+  display: block;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  border-radius: 0;
+  transition: all 0.15s ease;
+  border-left: 3px solid transparent;
+}
+.apb-page-tab:hover { background: #f1f5f9; color: #1e293b; }
+.apb-page-tab.active { background: #fff; color: #16a34a; border-left-color: #22c55e; font-weight: 600; }
+
+/* ── EDITOR CONTENT ────────────────────────────────────── */
+.apb-editor-content { padding: 24px 28px; background: #fff; }
+
+/* ── FORM HEADER ───────────────────────────────────────── */
+.apb-form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+.apb-form-header h2 { font-family: Georgia, serif; font-size: 20px; color: #0f172a; margin: 0 0 4px; }
+.apb-form-header p  { color: #64748b; font-size: 13px; margin: 0; }
+.apb-form-actions   { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+
+/* ── BUTTONS ───────────────────────────────────────────── */
+.apb-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; text-decoration: none; font-family: inherit; }
+.apb-btn-save { background: #16a34a; color: #fff; border-color: #16a34a; }
+.apb-btn-save:hover { background: #15803d; color: #fff; }
+.apb-btn-ghost { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+.apb-btn-ghost:hover { background: #e2e8f0; color: #1e293b; }
+.apb-btn-lg { padding: 13px 28px; font-size: 15px; }
+
+/* ── SECTIONS ──────────────────────────────────────────── */
+.apb-section {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.apb-section-header {
+  background: #f8fafc;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.apb-section-header h3 {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: #1e293b;
+  margin: 0;
+}
+.apb-section-header::after { content: '▾'; color: #94a3b8; font-size: 14px; }
+.apb-section.collapsed .apb-section-body { display: none; }
+.apb-section.collapsed .apb-section-header::after { content: '▸'; }
+.apb-section-body {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.apb-field-image, .apb-field-wysiwyg, .apb-field-textarea { grid-column: 1 / -1; }
+
+/* ── FIELDS ────────────────────────────────────────────── */
+.apb-field label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+.apb-input { width: 100%; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 13px; color: #1e293b; font-family: inherit; transition: border-color 0.15s ease; background: #fff; }
+.apb-input:focus { outline: none; border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.12); }
+.apb-textarea { min-height: 90px; resize: vertical; }
+.apb-hint { font-size: 11px; color: #94a3b8; margin-top: 5px; }
+
+/* ── IMAGE FIELD ───────────────────────────────────────── */
+.apb-image-field { display: flex; flex-direction: column; gap: 12px; }
+.apb-image-preview {
+  width: 100%; height: 200px;
+  background: #f1f5f9;
+  border: 2px dashed #d1d5db;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.apb-image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.apb-image-placeholder { color: #94a3b8; font-size: 13px; }
+.apb-image-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.apb-image-controls .apb-input { flex: 1; min-width: 200px; }
+.apb-media-btn { padding: 9px 14px; }
+
+/* ── WYSIWYG ───────────────────────────────────────────── */
+.apb-wysiwyg-wrap { border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; }
+.apb-wysiwyg-wrap .wp-editor-wrap { border: none; }
+
+/* ── FOOTER ────────────────────────────────────────────── */
+.apb-form-footer {
+  padding: 24px 0 0;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 8px;
+  text-align: right;
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .apb-editor-body { grid-template-columns: 1fr; }
+  .apb-page-tabs { flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid #e2e8f0; position: static; padding: 8px 16px; }
+  .apb-page-tab { border-left: none; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; }
+  .apb-page-tab.active { border-left-color: transparent; border-bottom-color: #22c55e; }
+  .apb-section-body { grid-template-columns: 1fr; }
+}

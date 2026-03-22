@@ -5,16 +5,22 @@ generated = []
 id = "892eE-obRbqZ9lIKPzJaN"
 uri = "file://agrillion-global-theme.zip"
 type = "unspecified"
-title = "Agrillion Global Theme (WordPress Theme)"
+title = "Agrillion Global Theme (agrillion-global-theme.zip)"
 
 [[outputs]]
 id = "skD243EQv1saEMnCJMxzp"
 uri = "file://agrillion-core-plugin.zip"
 type = "unspecified"
-title = "Agrillion Core Plugin (WordPress Plugin)"
+title = "Agrillion Core Plugin (agrillion-core-plugin.zip)"
 
 [[outputs]]
 id = "ClIbYRmz11b73Ac32T_Ep"
 uri = "file://wordpress-output/INSTALLATION_GUIDE.md"
 type = "text"
 title = "Installation Guide"
+
+[[outputs]]
+id = "oCce_B-polQnZaoseeX5U"
+uri = "file://agrillion-pages-bundle-plugin.zip"
+type = "unspecified"
+title = "Agrillion Pages Bundle Plugin (agrillion-pages-bundle-plugin.zip)"
