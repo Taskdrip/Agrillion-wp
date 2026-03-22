@@ -1,0 +1,152 @@
+Build a complete WordPress Theme + Custom Plugin system for a company called “Agrillion Global LLC”.
+
+GOAL:
+Transform a commodity trading web app into a fully functional WordPress-powered website with dynamic features like marketplace, RFQ system, procurement requests, and dashboards.
+
+STACK:
+- WordPress (PHP)
+- MySQL
+- HTML, Tailwind CSS (or clean CSS)
+- Vanilla JS (or minimal React if needed inside plugin)
+
+STRUCTURE:
+
+1. THEME (Frontend Website)
+Create a premium corporate WordPress theme named:
+"Agrillion Global Theme"
+
+Theme Features:
+- Modern dark UI (black/green/white)
+- Fully responsive
+- Pages:
+  - Home
+  - About
+  - Services
+  - Marketplace
+  - Contact
+
+Sections:
+- Hero (Global Agriculture & Trade positioning)
+- Services:
+  - Commodity Trading
+  - Procurement
+  - Import & Export
+  - Consultancy
+- Global Impact section
+- CTA (Request Quote / Partner With Us)
+
+Use WordPress template hierarchy:
+- index.php
+- page.php
+- single.php
+- header.php
+- footer.php
+- functions.php
+
+Enable:
+- Custom menus
+- Featured images
+- Theme customization options
+
+---
+
+2. CUSTOM PLUGIN (CORE APP LOGIC)
+
+Create a plugin:
+"Agrillion Core"
+
+This plugin will handle all dynamic features:
+
+FEATURES:
+
+A. USER ROLES
+- Admin
+- Buyer
+- Supplier
+
+B. DATABASE TABLES (via plugin activation)
+- agrillion_rfqs
+- agrillion_products
+- agrillion_procurement
+- agrillion_contacts
+
+C. MARKETPLACE SYSTEM
+- Suppliers can add products:
+  - Name
+  - Price
+  - Quantity
+  - Location
+- Display products via shortcode:
+  [agrillion_marketplace]
+
+D. RFQ SYSTEM
+- Form shortcode:
+  [agrillion_rfq_form]
+- Fields:
+  - Product
+  - Quantity
+  - Destination
+  - Budget
+- Save to DB
+- Admin can view in dashboard
+
+E. PROCUREMENT REQUEST
+- Shortcode:
+  [agrillion_procurement_form]
+
+F. DASHBOARD SYSTEM (FRONTEND)
+- Create frontend dashboard pages:
+  - /dashboard
+  - /supplier
+  - /buyer
+- Users can:
+  - Submit listings
+  - Track requests
+
+G. ADMIN PANEL
+- Add menu in WP Admin:
+  “Agrillion”
+- Manage:
+  - RFQs
+  - Products
+  - Requests
+
+---
+
+3. SHORTCODES SYSTEM
+Implement shortcodes:
+
+- [agrillion_marketplace]
+- [agrillion_rfq_form]
+- [agrillion_procurement_form]
+- [agrillion_dashboard]
+
+---
+
+4. SECURITY
+- Sanitize all inputs
+- Use nonces
+- Role-based access
+- Prevent unauthorized access
+
+---
+
+5. UI REQUIREMENTS
+- Clean premium layout
+- Card-based design
+- Tables for dashboards
+- Mobile responsive
+
+---
+
+6. FINAL OUTPUT
+
+Generate:
+- Full WordPress theme folder
+- Full plugin folder
+- Instructions:
+  - How to install theme
+  - How to activate plugin
+  - How to use shortcodes
+
+Ensure everything works together as a fully functional website and web app.

@@ -1,0 +1,8 @@
+/* Agrillion Admin Styles */
+.agrillion-admin h1 { color: #1e293b; }
+.agrillion-admin .agrillion-status-active   { color: #16a34a; font-weight: 700; }
+.agrillion-admin .agrillion-status-pending  { color: #ca8a04; font-weight: 700; }
+.agrillion-admin .agrillion-status-rejected { color: #dc2626; font-weight: 700; }
+.agrillion-admin .agrillion-status-inactive { color: #6b7280; font-weight: 700; }
+.agrillion-admin .wp-list-table th { background: #f1f5f9; }
+.agrillion-admin details summary { cursor: pointer; color: #2563eb; font-size: 12px; }

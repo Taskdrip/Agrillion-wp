@@ -1,0 +1,20 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "892eE-obRbqZ9lIKPzJaN"
+uri = "file://agrillion-global-theme.zip"
+type = "unspecified"
+title = "Agrillion Global Theme (WordPress Theme)"
+
+[[outputs]]
+id = "skD243EQv1saEMnCJMxzp"
+uri = "file://agrillion-core-plugin.zip"
+type = "unspecified"
+title = "Agrillion Core Plugin (WordPress Plugin)"
+
+[[outputs]]
+id = "ClIbYRmz11b73Ac32T_Ep"
+uri = "file://wordpress-output/INSTALLATION_GUIDE.md"
+type = "text"
+title = "Installation Guide"
