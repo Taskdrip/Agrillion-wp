@@ -87,14 +87,17 @@
 
     /* COMMODITIES */
     .commodities { padding: 96px 0; }
-    .commodity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .commodity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
     .commodity-card { background: var(--card2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: all .3s; }
-    .commodity-card:hover { transform: translateY(-4px); border-color: rgba(212,160,23,.3); }
-    .commodity-img { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: linear-gradient(135deg, rgba(34,197,94,.08), rgba(212,160,23,.08)); }
-    .commodity-body { padding: 20px; }
+    .commodity-card:hover { transform: translateY(-4px); border-color: rgba(212,160,23,.3); box-shadow: 0 12px 32px rgba(0,0,0,.4); }
+    .commodity-img { height: 150px; overflow: hidden; position: relative; }
+    .commodity-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .commodity-card:hover .commodity-img img { transform: scale(1.06); }
+    .commodity-body { padding: 18px; }
     .commodity-body h4 { font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
-    .commodity-body p { color: var(--muted); font-size: 0.8rem; margin-bottom: 12px; line-height: 1.5; }
+    .commodity-body p { color: var(--muted); font-size: 0.78rem; margin-bottom: 12px; line-height: 1.5; }
     .commodity-price { display: inline-block; padding: 4px 10px; background: var(--primary-light); color: var(--primary); border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+    .commodity-origin { display: inline-block; padding: 3px 8px; background: var(--accent-light); color: var(--accent); border-radius: 5px; font-size: 0.7rem; font-weight: 500; margin-right: 6px; }
 
     /* CONTACT */
     .contact { padding: 96px 0; background: var(--card); border-top: 1px solid var(--border); }
@@ -281,11 +284,58 @@
       <p>Premium agricultural products sourced from verified suppliers across Africa and Asia.</p>
     </div>
     <div class="commodity-grid">
-      <div class="commodity-card"><div class="commodity-img">&#127851;</div><div class="commodity-body"><h4>Cocoa Beans</h4><p>Premium grade, fermented &amp; sun-dried. Ivory Coast origin.</p><span class="commodity-price">$3,200 &ndash; $3,500/MT</span></div></div>
-      <div class="commodity-card"><div class="commodity-img">&#129364;</div><div class="commodity-body"><h4>Raw Cashew Nuts</h4><p>Grade A, moisture below 9%. Nigeria &amp; Benin origin.</p><span class="commodity-price">$1,800 &ndash; $2,100/MT</span></div></div>
-      <div class="commodity-card"><div class="commodity-img">&#127806;</div><div class="commodity-body"><h4>Sesame Seeds</h4><p>99.97% purity, natural. Sudan origin.</p><span class="commodity-price">$1,400 &ndash; $1,600/MT</span></div></div>
-      <div class="commodity-card"><div class="commodity-img">&#129370;</div><div class="commodity-body"><h4>Ginger Root</h4><p>Fresh &amp; dried, high essential oils. Nigeria origin.</p><span class="commodity-price">$900 &ndash; $1,200/MT</span></div></div>
-      <div class="commodity-card"><div class="commodity-img">&#128754;</div><div class="commodity-body"><h4>Crude Palm Oil</h4><p>Grade A, FFA below 5%. Malaysia origin.</p><span class="commodity-price">$1,100 &ndash; $1,300/MT</span></div></div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1614082242765-7c98ca0f3df3?auto=format&fit=crop&w=600&q=80" alt="Cocoa Beans" loading="lazy"></div>
+        <div class="commodity-body"><h4>Cocoa Beans</h4><p>Premium grade, fermented &amp; sun-dried. Ivory Coast origin.</p><span class="commodity-origin">Ivory Coast</span><span class="commodity-price">$3,200&ndash;$3,500/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1598215682855-46747201c137?auto=format&fit=crop&w=600&q=80" alt="Cashew Nuts" loading="lazy"></div>
+        <div class="commodity-body"><h4>Raw Cashew Nuts</h4><p>Grade A, moisture below 9%. Nigeria &amp; Benin origin.</p><span class="commodity-origin">Nigeria</span><span class="commodity-price">$1,800&ndash;$2,100/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1606757523956-62b87e2213e4?auto=format&fit=crop&w=600&q=80" alt="Sesame Seeds" loading="lazy"></div>
+        <div class="commodity-body"><h4>Sesame Seeds</h4><p>99.97% purity, natural &amp; hulled. Sudan origin.</p><span class="commodity-origin">Sudan</span><span class="commodity-price">$1,400&ndash;$1,600/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1599940778173-e28ac29b79b8?auto=format&fit=crop&w=600&q=80" alt="Ginger Root" loading="lazy"></div>
+        <div class="commodity-body"><h4>Ginger Root</h4><p>Fresh &amp; dried, high essential oils. Nigeria origin.</p><span class="commodity-origin">Nigeria</span><span class="commodity-price">$900&ndash;$1,200/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?auto=format&fit=crop&w=600&q=80" alt="Crude Palm Oil" loading="lazy"></div>
+        <div class="commodity-body"><h4>Crude Palm Oil</h4><p>Grade A, FFA below 5%. Malaysia origin.</p><span class="commodity-origin">Malaysia</span><span class="commodity-price">$1,100&ndash;$1,300/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1599909631544-1ea58a9e0c76?auto=format&fit=crop&w=600&q=80" alt="Black Pepper" loading="lazy"></div>
+        <div class="commodity-body"><h4>Black Pepper</h4><p>Vietnam is the largest exporter, followed by India and Brazil, dominating the global spice trade.</p><span class="commodity-origin">Vietnam</span><span class="commodity-price">$4,500&ndash;$5,200/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1601648764658-cf37e8c89b70?auto=format&fit=crop&w=600&q=80" alt="Chili Red Pepper" loading="lazy"></div>
+        <div class="commodity-body"><h4>Chili / Red Pepper</h4><p>Widely traded due to high demand for heat and color in global cuisine, particularly from India.</p><span class="commodity-origin">India</span><span class="commodity-price">$2,000&ndash;$2,500/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80" alt="Turmeric" loading="lazy"></div>
+        <div class="commodity-body"><h4>Turmeric</h4><p>India is the dominant producer and exporter for its culinary and health-related uses worldwide.</p><span class="commodity-origin">India</span><span class="commodity-price">$1,600&ndash;$2,000/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1543218024-57a70143c369?auto=format&fit=crop&w=600&q=80" alt="Cinnamon Cassia" loading="lazy"></div>
+        <div class="commodity-body"><h4>Cinnamon / Cassia</h4><p>Extensively traded for food and beverage manufacturing, with Indonesia and Sri Lanka as major sources.</p><span class="commodity-origin">Indonesia</span><span class="commodity-price">$2,800&ndash;$3,500/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1638440163297-a1e10e80e2c3?auto=format&fit=crop&w=600&q=80" alt="Cardamom" loading="lazy"></div>
+        <div class="commodity-body"><h4>Cardamom</h4><p>A high-value commodity, with India leading in production of this premium spice.</p><span class="commodity-origin">India</span><span class="commodity-price">$15,000&ndash;$20,000/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1585412730-4bda7d9b0e41?auto=format&fit=crop&w=600&q=80" alt="Cumin Seeds" loading="lazy"></div>
+        <div class="commodity-body"><h4>Cumin Seeds</h4><p>Key ingredient in international food manufacturing and global seasoning industries.</p><span class="commodity-origin">India</span><span class="commodity-price">$2,500&ndash;$3,000/MT</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1593640408182-31c228b007a3?auto=format&fit=crop&w=600&q=80" alt="Saffron" loading="lazy"></div>
+        <div class="commodity-body"><h4>Saffron</h4><p>One of the most expensive traded spices in the world. Premium sourced from Iran and Kashmir.</p><span class="commodity-origin">Iran / Kashmir</span><span class="commodity-price">$2,500&ndash;$3,200/kg</span></div>
+      </div>
+      <div class="commodity-card">
+        <div class="commodity-img"><img src="https://images.unsplash.com/photo-1578622850278-e2da9e3c90b6?auto=format&fit=crop&w=600&q=80" alt="Vanilla" loading="lazy"></div>
+        <div class="commodity-body"><h4>Vanilla</h4><p>One of the most expensive traded spices globally. Premium beans from Madagascar and Indonesia.</p><span class="commodity-origin">Madagascar</span><span class="commodity-price">$400&ndash;$650/kg</span></div>
+      </div>
     </div>
     <div style="text-align:center;margin-top:48px;">
       <a href="#contact" class="btn btn-accent btn-lg">Request a Quote</a>

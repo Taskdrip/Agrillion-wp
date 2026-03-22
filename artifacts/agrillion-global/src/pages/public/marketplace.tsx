@@ -14,6 +14,17 @@ const stockImages: Record<string, string> = {
   'sesame': 'https://images.unsplash.com/photo-1606757523956-62b87e2213e4?auto=format&fit=crop&q=80',
   'ginger': 'https://images.unsplash.com/photo-1599940778173-e28ac29b79b8?auto=format&fit=crop&q=80',
   'palm': 'https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?auto=format&fit=crop&q=80',
+  'black pepper': 'https://images.unsplash.com/photo-1599909631544-1ea58a9e0c76?auto=format&fit=crop&q=80',
+  'pepper': 'https://images.unsplash.com/photo-1599909631544-1ea58a9e0c76?auto=format&fit=crop&q=80',
+  'chili': 'https://images.unsplash.com/photo-1601648764658-cf37e8c89b70?auto=format&fit=crop&q=80',
+  'red pepper': 'https://images.unsplash.com/photo-1601648764658-cf37e8c89b70?auto=format&fit=crop&q=80',
+  'turmeric': 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&q=80',
+  'cinnamon': 'https://images.unsplash.com/photo-1543218024-57a70143c369?auto=format&fit=crop&q=80',
+  'cassia': 'https://images.unsplash.com/photo-1543218024-57a70143c369?auto=format&fit=crop&q=80',
+  'cardamom': 'https://images.unsplash.com/photo-1638440163297-a1e10e80e2c3?auto=format&fit=crop&q=80',
+  'cumin': 'https://images.unsplash.com/photo-1585412730-4bda7d9b0e41?auto=format&fit=crop&q=80',
+  'saffron': 'https://images.unsplash.com/photo-1593640408182-31c228b007a3?auto=format&fit=crop&q=80',
+  'vanilla': 'https://images.unsplash.com/photo-1578622850278-e2da9e3c90b6?auto=format&fit=crop&q=80',
   'default': 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80'
 };
 
