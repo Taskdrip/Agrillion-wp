@@ -105,13 +105,28 @@ export default function Register() {
         </div>
       </div>
 
-      <div className="hidden lg:block w-1/2 relative bg-card">
-        <img 
-          src={`${import.meta.env.BASE_URL}images/auth-bg.png`} 
-          alt="Luxury Abstract" 
-          className="absolute inset-0 w-full h-full object-cover opacity-60"
+      <div className="hidden lg:flex w-1/2 relative bg-card flex-col items-center justify-center overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80"
+          alt="Premium Agricultural Trade"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/40 to-primary/20" />
+        <div className="relative z-10 text-center px-10 max-w-md">
+          <div className="mb-6">
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Agrillion Global" className="h-16 w-auto object-contain mx-auto mb-6" />
+          </div>
+          <h2 className="text-3xl font-display font-bold text-white mb-4 leading-tight">Join the World's Premier Agribusiness Network</h2>
+          <p className="text-gray-200 text-base leading-relaxed mb-8">Connect with verified suppliers and buyers across 40+ countries. Access real-time commodity data and grow your agricultural business globally.</p>
+          <div className="grid grid-cols-3 gap-4 text-center">
+            {[{ num: "40+", label: "Countries" }, { num: "500+", label: "Partners" }, { num: "13", label: "Commodities" }].map(stat => (
+              <div key={stat.label} className="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/20">
+                <div className="text-xl font-display font-bold text-accent">{stat.num}</div>
+                <div className="text-xs text-gray-300 mt-0.5">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

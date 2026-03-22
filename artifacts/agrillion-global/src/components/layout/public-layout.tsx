@@ -14,6 +14,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
     { name: "Marketplace", path: "/marketplace" },
     { name: "About", path: "/#about" },
     { name: "Services", path: "/#services" },
+    { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/#contact" },
   ];
 

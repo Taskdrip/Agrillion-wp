@@ -1,7 +1,7 @@
 import { PublicLayout } from "@/components/layout/public-layout";
 import { Button, Card, CardContent, Input, Textarea, Label } from "@/components/ui/core";
 import { Link } from "wouter";
-import { ArrowRight, Globe, ShieldCheck, Sprout, TrendingUp, Anchor } from "lucide-react";
+import { ArrowRight, Globe, ShieldCheck, Sprout, TrendingUp, Anchor, Factory, FlaskConical, CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCreateContact } from "@workspace/api-client-react";
 import { useState } from "react";
@@ -119,27 +119,119 @@ export default function Home() {
       <section id="services" className="py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Our Expertise</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Comprehensive solutions for the global agricultural supply chain.</p>
+            <p className="text-accent text-sm font-semibold uppercase tracking-widest mb-3">What We Do</p>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Comprehensive Agribusiness Services</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+              From origin sourcing to market delivery, Agrillion Global provides end-to-end solutions across the entire agricultural value chain.
+            </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             {[
-              { icon: Sprout, title: "Commodity Trading", desc: "Sourcing and supplying premium cocoa, cashew, sesame, and more." },
-              { icon: Anchor, title: "Import & Export", desc: "Seamless cross-border logistics, customs clearance, and freight forwarding." },
-              { icon: TrendingUp, title: "Procurement", desc: "Custom sourcing solutions tailored to specific buyer requirements and budgets." },
-              { icon: Globe, title: "Consultancy", desc: "Strategic insights, market analysis, and agribusiness advisory services." }
+              {
+                icon: Sprout,
+                title: "Commodity Trading & Sourcing",
+                color: "from-emerald-500/20 to-emerald-600/10",
+                iconColor: "text-emerald-400",
+                bullets: [
+                  "Premium sourcing of 13+ commodities across Africa, Asia & the Americas",
+                  "Verified supplier network with rigorous quality pre-screening",
+                  "Spot trading, forward contracts, and long-term supply agreements",
+                  "Real-time market pricing intelligence and commodity analytics",
+                  "Dedicated commodity managers for cocoa, cashew, sesame, spices & more",
+                ]
+              },
+              {
+                icon: Anchor,
+                title: "Import & Export Operations",
+                color: "from-blue-500/20 to-blue-600/10",
+                iconColor: "text-blue-400",
+                bullets: [
+                  "Full-service import/export documentation and customs clearance",
+                  "Multi-modal freight forwarding: sea, air, and rail logistics",
+                  "Phytosanitary certification and international food safety compliance",
+                  "Port-to-door delivery coordination across 40+ countries",
+                  "Incoterms expertise: FOB, CIF, DAP, DDP and all standard trade terms",
+                ]
+              },
+              {
+                icon: TrendingUp,
+                title: "Global Procurement & Supply Chain",
+                color: "from-purple-500/20 to-purple-600/10",
+                iconColor: "text-purple-400",
+                bullets: [
+                  "Bespoke procurement strategies tailored to buyer specifications",
+                  "Supplier qualification, auditing, and performance monitoring",
+                  "Price benchmarking and negotiation support for bulk buyers",
+                  "Inventory management and just-in-time delivery coordination",
+                  "Multi-origin sourcing to de-risk supply chain concentration",
+                ]
+              },
+              {
+                icon: Globe,
+                title: "Agribusiness Consultancy",
+                color: "from-amber-500/20 to-amber-600/10",
+                iconColor: "text-amber-400",
+                bullets: [
+                  "Market entry strategy for new commodity and geographic markets",
+                  "Agricultural commodity pricing and risk management advisory",
+                  "Trade finance and structured financing solutions for agri deals",
+                  "Regulatory compliance, certification, and standards advisory",
+                  "Investment feasibility studies for agricultural projects",
+                ]
+              },
+              {
+                icon: Factory,
+                title: "Agriprocessing & Value Addition",
+                color: "from-orange-500/20 to-orange-600/10",
+                iconColor: "text-orange-400",
+                bullets: [
+                  "Processing facility identification and qualification at origin",
+                  "Value-added product sourcing: oils, extracts, powders & blends",
+                  "Packaging specification management for export markets",
+                  "HACCP, ISO 22000, and organic certification support",
+                  "Origin labeling, traceability, and premium market positioning",
+                ]
+              },
+              {
+                icon: FlaskConical,
+                title: "Quality Assurance & Inspection",
+                color: "from-rose-500/20 to-rose-600/10",
+                iconColor: "text-rose-400",
+                bullets: [
+                  "Pre-shipment inspection and laboratory analysis at origin",
+                  "Moisture content, grade, and contamination testing",
+                  "Independent third-party quality certification coordination",
+                  "Dispute resolution and claims management support",
+                  "Ongoing supplier quality monitoring and performance reporting",
+                ]
+              },
             ].map((service, i) => (
-              <Card key={i} className="bg-card/50 hover:bg-card hover:-translate-y-2 transition-all duration-300">
+              <Card key={i} className={`bg-gradient-to-br ${service.color} border border-white/10 hover:-translate-y-2 transition-all duration-300 group`}>
                 <CardContent className="p-8">
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                    <service.icon className="w-7 h-7 text-primary" />
+                  <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                    <service.icon className={`w-7 h-7 ${service.iconColor}`} />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
+                  <h3 className="text-xl font-display font-bold text-white mb-4">{service.title}</h3>
+                  <ul className="space-y-2">
+                    {service.bullets.map((b, j) => (
+                      <li key={j} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <CheckCircle className="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          <div className="text-center">
+            <Link href="/marketplace">
+              <Button className="group px-8">
+                Explore Our Commodities <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -195,6 +287,39 @@ export default function Home() {
                 </div>
                 <Button type="submit" className="w-full mt-2" isLoading={isPending}>Send Message</Button>
               </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* DISCLAIMER */}
+      <section className="py-16 bg-card/20 border-t border-white/5">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="flex items-start gap-4 bg-amber-500/5 border border-amber-500/20 rounded-2xl p-8">
+            <div className="flex-shrink-0 mt-0.5">
+              <AlertTriangle className="w-6 h-6 text-amber-400" />
+            </div>
+            <div>
+              <h3 className="text-lg font-display font-bold text-amber-300 mb-3">Important Disclaimer</h3>
+              <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                <p>
+                  <strong className="text-gray-300">General Information Only.</strong> The information provided on this website, including commodity pricing, market data, trade statistics, and product specifications, is for general informational purposes only. Agrillion Global LLC makes no warranties, express or implied, as to the accuracy, completeness, or timeliness of this information.
+                </p>
+                <p>
+                  <strong className="text-gray-300">No Trading Guarantee.</strong> Commodity prices, availability, and market conditions are subject to continuous change. Past performance of any commodity or trade route does not guarantee future results. All prices shown are indicative and subject to confirmation at the time of transaction.
+                </p>
+                <p>
+                  <strong className="text-gray-300">Quality & Delivery.</strong> While Agrillion Global LLC maintains rigorous supplier qualification processes, all commodity transactions are subject to the specific terms and conditions agreed between the parties in the applicable sales contract. Quality guarantees are limited to those expressly stated in signed agreements.
+                </p>
+                <p>
+                  <strong className="text-gray-300">Regulatory Compliance.</strong> Import and export activities are subject to the laws, regulations, and customs requirements of the relevant jurisdictions. Buyers and sellers are responsible for understanding and complying with all applicable regulations in their respective countries.
+                </p>
+                <p>
+                  <strong className="text-gray-300">Investment Risk.</strong> Agribusiness and commodity trading involve inherent financial risks, including but not limited to price volatility, currency risk, weather-related supply disruptions, and geopolitical factors. Agrillion Global LLC is not a registered investment advisor. Nothing on this website constitutes financial, legal, or investment advice.
+                </p>
+                <p className="text-xs text-gray-600 pt-2 border-t border-white/5">
+                  By engaging with Agrillion Global LLC, you acknowledge that you have read and understood this disclaimer. For questions, contact <span className="text-gray-400">info@agrillionglobal.com</span>. Last updated: March 2025.
+                </p>
+              </div>
             </div>
           </div>
         </div>
