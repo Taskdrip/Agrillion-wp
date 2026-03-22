@@ -19,7 +19,7 @@ function getImageUrl(name: string, overrideUrl?: string) {
   if (n.includes('black pepper') || (n.includes('pepper') && !n.includes('chili') && !n.includes('red'))) return `${base}commodities/blackpepper.jpeg`;
   if (n.includes('chili') || n.includes('red pepper')) return `${base}commodities/chili.jpeg`;
   if (n.includes('turmeric'))   return `${base}commodities/turmeric.jpeg`;
-  if (n.includes('cinnamon') || n.includes('cassia')) return 'https://images.unsplash.com/photo-1543218024-57a70143c369?auto=format&fit=crop&q=80';
+  if (n.includes('cinnamon') || n.includes('cassia')) return `${base}commodities/cinnamon.jpg`;
   if (n.includes('cardamom'))   return `${base}commodities/cardamom.jpg`;
   if (n.includes('cumin'))      return `${base}commodities/cumin.jpeg`;
   if (n.includes('saffron'))    return `${base}commodities/saffron.jpeg`;
