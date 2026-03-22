@@ -34,11 +34,11 @@ export default function Home() {
       <section className="relative pt-32 pb-40 lg:pt-48 lg:pb-56 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src={`${import.meta.env.BASE_URL}images/hero-bg.png`} 
-            alt="Abstract Background" 
-            className="w-full h-full object-cover opacity-40"
+            src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1800&q=80"
+            alt="Global Agricultural Trade"
+            className="w-full h-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/75 to-background" />
         </div>
         
         <div className="container mx-auto px-4 relative z-10">

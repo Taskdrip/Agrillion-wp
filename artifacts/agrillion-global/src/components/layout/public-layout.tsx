@@ -128,15 +128,20 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold mb-4 text-white">Legal</h4>
+            <h4 className="font-semibold mb-4 text-white">Contact</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-accent transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Terms of Service</a></li>
+              <li>312 W 2nd St, Casper, WY 82601</li>
+              <li><a href="tel:+13072434047" className="hover:text-accent transition-colors">+1 (307) 243-4047</a></li>
+              <li><a href="mailto:info@agrillionglobal.com" className="hover:text-accent transition-colors">info@agrillionglobal.com</a></li>
             </ul>
           </div>
         </div>
-        <div className="container mx-auto px-4 mt-12 pt-8 border-t border-white/10 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Agrillion Global LLC. All rights reserved.
+        <div className="container mx-auto px-4 mt-8 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <span>© {new Date().getFullYear()} Agrillion Global LLC. All rights reserved.</span>
+          <div className="flex gap-6">
+            <Link href="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-accent transition-colors">Terms &amp; Conditions</Link>
+          </div>
         </div>
       </footer>
     </div>

@@ -9,6 +9,8 @@ import "@/lib/fetch-interceptor";
 
 import Home from "@/pages/public/home";
 import Marketplace from "@/pages/public/marketplace";
+import PrivacyPolicy from "@/pages/public/privacy-policy";
+import TermsAndConditions from "@/pages/public/terms-and-conditions";
 import Login from "@/pages/auth/login";
 import Register from "@/pages/auth/register";
 import DashboardIndex from "@/pages/dashboard/index";
@@ -31,6 +33,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/marketplace" component={Marketplace} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-and-conditions" component={TermsAndConditions} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       
