@@ -40,7 +40,7 @@ export default function Register() {
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 bg-background">
         <div className="w-full max-w-md">
           <Link href="/" className="inline-flex items-center gap-2 mb-12 group">
-            <img src={`${import.meta.env.BASE_URL}logo.jpeg`} alt="Agrillion Global" className="h-10 w-auto object-contain" />
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Agrillion Global" className="h-12 w-auto object-contain" />
           </Link>
 
           <h1 className="text-3xl font-display font-bold mb-2">Partner Application</h1>

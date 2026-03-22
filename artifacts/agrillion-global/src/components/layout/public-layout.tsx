@@ -21,12 +21,8 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30">
       <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            {/* If logo.jpeg exists in public it will load, fallback to icon */}
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center overflow-hidden">
-              <img src={`${import.meta.env.BASE_URL}logo.jpeg`} alt="Agrillion Global" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display='none'; }} />
-              <Leaf className="w-6 h-6 text-white absolute -z-10 group-hover:scale-110 transition-transform" />
-            </div>
+          <Link href="/" className="flex items-center gap-3 group">
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Agrillion Global" className="h-12 w-auto object-contain" />
             <span className="font-display font-bold text-xl tracking-wide hidden sm:block">
               Agrillion <span className="text-accent">Global</span>
             </span>

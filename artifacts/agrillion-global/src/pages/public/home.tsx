@@ -52,7 +52,7 @@ export default function Home() {
               <Globe className="w-4 h-4" /> Global Agricultural Trade
             </div>
             <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6">
-              Cultivating the World's <br />
+              Connecting the World's <br />
               <span className="gold-gradient-text">Finest Commodities</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
@@ -92,7 +92,8 @@ export default function Home() {
                   "Extensive network of verified global suppliers",
                   "Rigorous quality control and assurance",
                   "End-to-end logistics and supply chain management",
-                  "Market intelligence and strategic consultancy"
+                  "Market intelligence and strategic consultancy",
+                  "Smart Agritech solutions for modern, precision and mechanized farming"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-gray-200">
                     <ShieldCheck className="w-5 h-5 text-primary flex-shrink-0" />
@@ -156,11 +157,15 @@ export default function Home() {
               <div className="space-y-6 text-emerald-50">
                 <div>
                   <strong className="block text-white mb-1">Headquarters</strong>
-                  123 Trade Center Blvd, Suite 400<br/>New York, NY 10001
+                  312 W 2nd St, Casper,<br/>Wyoming 82601, USA
+                </div>
+                <div>
+                  <strong className="block text-white mb-1">Phone</strong>
+                  +1 (307) 243-4047
                 </div>
                 <div>
                   <strong className="block text-white mb-1">Email</strong>
-                  info@agrillionglobal.com
+                  info@agrillionglobal.com<br/>support@agrillionglobal.com
                 </div>
               </div>
             </div>
