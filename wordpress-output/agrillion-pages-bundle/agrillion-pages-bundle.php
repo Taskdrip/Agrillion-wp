@@ -12,7 +12,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'APB_VERSION',  '1.1.1' );
+define( 'APB_VERSION',  '1.1.2' );
 define( 'APB_DIR',      plugin_dir_path( __FILE__ ) );
 define( 'APB_URI',      plugin_dir_url(  __FILE__ ) );
 define( 'APB_FILE',     __FILE__ );
