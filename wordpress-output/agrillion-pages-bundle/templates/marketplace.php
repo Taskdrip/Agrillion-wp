@@ -80,9 +80,9 @@ include APB_DIR . 'templates/_header.php';
                         <?php if ( $checkout_url ) : ?>
                         <a href="<?php echo esc_url($checkout_url); ?>"
                            target="_blank" rel="noopener noreferrer"
-                           class="apb-btn apb-btn-primary apb-btn-sm apb-btn-full"
-                           style="margin-top:14px;text-decoration:none;">
-                            🔒 <?php echo esc_html($btn_text); ?>
+                           class="apb-btn apb-btn-primary apb-btn-sm apb-btn-full apb-link-btn"
+                           style="margin-top:14px;text-decoration:none;color:#0a1a0e;">
+                            <span style="color:inherit;display:inline;">🔒 <?php echo esc_html($btn_text); ?></span>
                         </a>
                         <?php else : ?>
                         <button class="apb-btn apb-btn-primary apb-btn-sm apb-btn-full apb-buy-now"

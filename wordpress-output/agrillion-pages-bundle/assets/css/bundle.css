@@ -65,6 +65,15 @@ body.apb-page a.apb-btn-primary  { background: var(--c-primary); color: #0a1a0e 
 .apb-btn-primary:hover,
 a.apb-btn-primary:hover,
 body.apb-page a.apb-btn-primary:hover { background: #16a34a; border-color: #16a34a; color: #fff !important; }
+/* Extra override for direct-link buttons — beats theme a{color} even with !important */
+a.apb-link-btn,
+a.apb-link-btn span,
+body a.apb-link-btn,
+body a.apb-link-btn span { color: #0a1a0e !important; }
+a.apb-link-btn:hover,
+a.apb-link-btn:hover span,
+body a.apb-link-btn:hover,
+body a.apb-link-btn:hover span { color: #ffffff !important; }
 .apb-btn-outline  { background: transparent; color: var(--c-primary); border-color: rgba(34,197,94,.35); }
 .apb-btn-outline:hover { background: rgba(34,197,94,.1); border-color: var(--c-primary); }
 .apb-btn-accent   { background: var(--c-accent); color: #1c1200; border-color: var(--c-accent); }
