@@ -261,3 +261,132 @@
   .apb-stats-grid   { grid-template-columns: repeat(2,1fr); }
   .apb-product-grid { grid-template-columns: 1fr; }
 }
+
+/* ── MARKETPLACE ENHANCEMENTS ──────────────────────── */
+.apb-market-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 16px; }
+.apb-market-trust   { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #94a3b8; margin-top: 0; }
+.apb-product-img-wrap  { position: relative; overflow: hidden; }
+.apb-product-img-wrap img { width: 100%; height: 210px; object-fit: cover; transition: transform .4s ease; }
+.apb-product-card:hover .apb-product-img-wrap img { transform: scale(1.04); }
+.apb-product-badge  { position: absolute; top: 10px; left: 10px; background: rgba(34,197,94,.9); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 99px; letter-spacing: .06em; text-transform: uppercase; }
+.apb-product-origin-tag { display: flex; align-items: center; gap: 5px; color: var(--c-muted); font-size: 12px; margin-top: 6px; margin-bottom: 10px; }
+.apb-product-features { margin-top: 12px; }
+.apb-product-features li { font-size: 11px; color: var(--c-muted); margin-bottom: 4px; }
+
+/* ── MODAL BASE ────────────────────────────────────── */
+.apb-modal-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: apbFadeIn .2s ease;
+}
+@keyframes apbFadeIn { from { opacity:0; } to { opacity:1; } }
+
+.apb-modal {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,.6);
+  animation: apbSlideUp .25s ease;
+}
+@keyframes apbSlideUp { from { transform:translateY(24px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+/* ── CHECKOUT MODAL ────────────────────────────────── */
+.apb-checkout-modal { max-width: 640px; padding: 0; }
+
+.apb-modal-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--c-border);
+}
+.apb-modal-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 4px; }
+.apb-modal-title { font-size: 22px; margin: 0; }
+.apb-modal-close {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--c-border);
+  color: var(--c-muted); cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s; flex-shrink: 0;
+}
+.apb-modal-close:hover { background: rgba(239,68,68,.15); color: #f87171; border-color: rgba(239,68,68,.3); }
+
+.apb-checkout-summary {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 28px; background: rgba(255,255,255,.03);
+  border-bottom: 1px solid var(--c-border);
+}
+.apb-summary-img   { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 1px solid var(--c-border); flex-shrink: 0; }
+.apb-summary-origin    { font-size: 12px; color: var(--c-muted); margin-bottom: 4px; }
+.apb-summary-unit-price { font-size: 15px; font-weight: 700; color: var(--c-primary); }
+
+#apb-checkout-form { padding: 24px 28px; }
+
+.apb-checkout-section-title { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c-accent); margin: 20px 0 14px; }
+.apb-checkout-section-title:first-child { margin-top: 0; }
+
+.apb-checkout-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 0; }
+.apb-checkout-field { margin-bottom: 16px; }
+.apb-checkout-field label { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; margin-bottom: 7px; }
+
+.apb-total-display {
+  width: 100%; padding: 11px 14px;
+  background: rgba(34,197,94,.08);
+  border: 1px solid rgba(34,197,94,.2);
+  border-radius: var(--radius);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 22px; font-weight: 700; color: var(--c-primary);
+  font-family: var(--font-d);
+}
+.apb-currency-sym { font-size: 14px; color: var(--c-muted); font-family: var(--font-b); font-weight: 600; }
+
+.apb-trust-row {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 14px 0; margin-bottom: 16px; flex-wrap: wrap;
+  border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border);
+  font-size: 12px; color: var(--c-muted);
+}
+
+/* ── THANK YOU MODAL ───────────────────────────────── */
+.apb-thankyou-modal  { max-width: 560px; }
+.apb-thankyou-content { padding: 40px 36px; text-align: center; }
+.apb-thankyou-icon {
+  width: 80px; height: 80px; margin: 0 auto 20px;
+  background: rgba(34,197,94,.1); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(34,197,94,.3);
+}
+.apb-thankyou-content h2 { font-size: 30px; margin-bottom: 12px; }
+.apb-thankyou-sub { color: #a7f3d0; font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+
+.apb-order-receipt {
+  background: rgba(255,255,255,.03); border: 1px solid var(--c-border);
+  border-radius: 14px; padding: 18px 20px; margin-bottom: 24px; text-align: left;
+}
+.apb-receipt-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--c-border2); font-size: 14px; }
+.apb-receipt-row:last-child { border-bottom: none; }
+.apb-receipt-row span:first-child { color: var(--c-muted); }
+
+.apb-thankyou-steps { text-align: left; margin-bottom: 24px; }
+.apb-thankyou-steps h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--c-accent); }
+.apb-thankyou-steps ul { list-style: none; }
+.apb-thankyou-steps li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #cbd5e1; margin-bottom: 8px; }
+.apb-thankyou-steps li svg { flex-shrink: 0; margin-top: 1px; }
+
+.apb-thankyou-contact { padding-top: 20px; border-top: 1px solid var(--c-border); }
+.apb-thankyou-contact p { color: var(--c-muted); font-size: 13px; margin-bottom: 12px; }
+
+/* ── MODAL RESPONSIVE ──────────────────────────────── */
+@media (max-width: 640px) {
+  .apb-modal { border-radius: 14px 14px 0 0; max-height: 95vh; }
+  .apb-modal-overlay { align-items: flex-end; padding: 0; }
+  .apb-checkout-row { grid-template-columns: 1fr; }
+  #apb-checkout-form { padding: 20px; }
+  .apb-modal-header  { padding: 18px 20px 16px; }
+  .apb-checkout-summary { padding: 14px 20px; }
+  .apb-thankyou-content { padding: 28px 20px; }
+}
