@@ -44,12 +44,13 @@ include APB_DIR . 'templates/_header.php';
         <!-- COMMODITY GRID -->
         <div class="apb-product-grid" id="apb-market-grid">
             <?php for($i=1;$i<=13;$i++):
-                $name      = $d("c{$i}_name");
-                $origin    = $d("c{$i}_origin");
-                $price_str = $d("c{$i}_price");
-                $img       = $d("c{$i}_img");
-                $unit_price= APB_Defaults::value('marketplace', "c{$i}_price_num");
-                $unit      = APB_Defaults::value('marketplace', "c{$i}_price_unit");
+                $name         = $d("c{$i}_name");
+                $origin       = $d("c{$i}_origin");
+                $price_str    = $d("c{$i}_price");
+                $img          = $d("c{$i}_img");
+                $unit_price   = APB_Defaults::value('marketplace', "c{$i}_price_num");
+                $unit         = APB_Defaults::value('marketplace', "c{$i}_price_unit");
+                $checkout_url = APB_Defaults::value('marketplace', "c{$i}_checkout_url");
             ?>
                 <div class="apb-product-card"
                      data-name="<?php echo esc_attr($name); ?>"
@@ -75,6 +76,14 @@ include APB_DIR . 'templates/_header.php';
                             <li>✓ Pre-shipment Inspection</li>
                             <li>✓ Lab Certification Available</li>
                         </ul>
+                        <?php if ( $checkout_url ) : ?>
+                        <a href="<?php echo esc_url($checkout_url); ?>"
+                           target="_blank" rel="noopener noreferrer"
+                           class="apb-btn apb-btn-primary apb-btn-sm apb-btn-full"
+                           style="margin-top:14px;">
+                            🔒 Buy Now — Secure Checkout
+                        </a>
+                        <?php else : ?>
                         <button class="apb-btn apb-btn-primary apb-btn-sm apb-btn-full apb-buy-now"
                                 data-name="<?php echo esc_attr($name); ?>"
                                 data-price="<?php echo esc_attr($unit_price); ?>"
@@ -85,6 +94,7 @@ include APB_DIR . 'templates/_header.php';
                                 style="margin-top:14px;">
                             🛒 Buy Now — Secure Checkout
                         </button>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endfor; ?>

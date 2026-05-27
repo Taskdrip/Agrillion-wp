@@ -3,7 +3,7 @@
  * Plugin Name:  Agrillion Pages Bundle
  * Plugin URI:   https://agrillionglobal.com
  * Description:  Complete self-contained page bundle for Agrillion Global LLC with Flutterwave marketplace checkout. Creates and renders every page — Home, About, Services, Marketplace, Contact, Blog, Disclaimer, Privacy, Terms — with a built-in visual editor for all text, images, and payment settings.
- * Version:      1.1.1
+ * Version:      1.1.3
  * Author:       Agrillion Global LLC
  * Author URI:   https://agrillionglobal.com
  * License:      GPL-2.0+
@@ -12,7 +12,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'APB_VERSION',  '1.1.2' );
+define( 'APB_VERSION',  '1.1.3' );
 define( 'APB_DIR',      plugin_dir_path( __FILE__ ) );
 define( 'APB_URI',      plugin_dir_url(  __FILE__ ) );
 define( 'APB_FILE',     __FILE__ );
