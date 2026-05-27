@@ -51,6 +51,7 @@ include APB_DIR . 'templates/_header.php';
                 $unit_price   = APB_Defaults::value('marketplace', "c{$i}_price_num");
                 $unit         = APB_Defaults::value('marketplace', "c{$i}_price_unit");
                 $checkout_url = APB_Defaults::value('marketplace', "c{$i}_checkout_url");
+                $btn_text     = APB_Defaults::value('marketplace', "c{$i}_btn_text") ?: 'Buy Now — Secure Checkout';
             ?>
                 <div class="apb-product-card"
                      data-name="<?php echo esc_attr($name); ?>"
@@ -80,8 +81,8 @@ include APB_DIR . 'templates/_header.php';
                         <a href="<?php echo esc_url($checkout_url); ?>"
                            target="_blank" rel="noopener noreferrer"
                            class="apb-btn apb-btn-primary apb-btn-sm apb-btn-full"
-                           style="margin-top:14px;">
-                            🔒 Buy Now — Secure Checkout
+                           style="margin-top:14px;text-decoration:none;">
+                            🔒 <?php echo esc_html($btn_text); ?>
                         </a>
                         <?php else : ?>
                         <button class="apb-btn apb-btn-primary apb-btn-sm apb-btn-full apb-buy-now"
@@ -92,7 +93,7 @@ include APB_DIR . 'templates/_header.php';
                                 data-origin="<?php echo esc_attr($origin); ?>"
                                 data-currency="<?php echo esc_attr($currency); ?>"
                                 style="margin-top:14px;">
-                            🛒 Buy Now — Secure Checkout
+                            🛒 <?php echo esc_html($btn_text); ?>
                         </button>
                         <?php endif; ?>
                     </div>

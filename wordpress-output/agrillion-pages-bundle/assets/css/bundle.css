@@ -59,8 +59,12 @@ body.apb-page p { color: #a8c4ad; }
   cursor: pointer; border: 1.5px solid transparent; text-decoration: none;
   transition: all .15s; white-space: nowrap; line-height: 1;
 }
-.apb-btn-primary  { background: var(--c-primary); color: #0a1a0e; border-color: var(--c-primary); }
-.apb-btn-primary:hover { background: #16a34a; border-color: #16a34a; color: #fff; }
+.apb-btn-primary,
+a.apb-btn-primary,
+body.apb-page a.apb-btn-primary  { background: var(--c-primary); color: #0a1a0e !important; border-color: var(--c-primary); }
+.apb-btn-primary:hover,
+a.apb-btn-primary:hover,
+body.apb-page a.apb-btn-primary:hover { background: #16a34a; border-color: #16a34a; color: #fff !important; }
 .apb-btn-outline  { background: transparent; color: var(--c-primary); border-color: rgba(34,197,94,.35); }
 .apb-btn-outline:hover { background: rgba(34,197,94,.1); border-color: var(--c-primary); }
 .apb-btn-accent   { background: var(--c-accent); color: #1c1200; border-color: var(--c-accent); }

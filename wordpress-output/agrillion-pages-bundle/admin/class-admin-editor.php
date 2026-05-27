@@ -466,6 +466,8 @@ class APB_Admin_Editor {
                     [ 'key' => "c{$i}_name",          'label' => 'Commodity Name' ],
                     [ 'key' => "c{$i}_origin",        'label' => 'Origin Country' ],
                     [ 'key' => "c{$i}_price",         'label' => 'Price (e.g. $3,200/MT)' ],
+                    [ 'key' => "c{$i}_btn_text",      'label' => 'Button Text',
+                      'hint' => 'The text shown on the checkout button. Default: "Buy Now — Secure Checkout".' ],
                     [ 'key' => "c{$i}_checkout_url",  'label' => 'Checkout URL / Payment Link',
                       'hint' => 'Paste a Flutterwave payment link (https://flutterwave.com/pay/...) or any checkout URL. When set, "Buy Now" opens this URL directly in a new tab — no modal needed. Leave blank to use the built-in Flutterwave inline checkout.' ],
                 ],
