@@ -53,11 +53,7 @@ include APB_DIR . 'templates/_header.php';
             ?>
                 <div class="apb-product-card"
                      data-name="<?php echo esc_attr($name); ?>"
-                     data-origin="<?php echo esc_attr($origin); ?>"
-                     data-price="<?php echo esc_attr($unit_price); ?>"
-                     data-unit="<?php echo esc_attr($unit); ?>"
-                     data-currency="<?php echo esc_attr($currency); ?>"
-                     data-img="<?php echo esc_url($img); ?>">
+                     data-origin="<?php echo esc_attr($origin); ?>">
                     <div class="apb-product-img-wrap">
                         <img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($name); ?>" loading="lazy">
                         <span class="apb-product-badge">Available</span>
@@ -85,6 +81,7 @@ include APB_DIR . 'templates/_header.php';
                                 data-unit="<?php echo esc_attr($unit); ?>"
                                 data-img="<?php echo esc_url($img); ?>"
                                 data-origin="<?php echo esc_attr($origin); ?>"
+                                data-currency="<?php echo esc_attr($currency); ?>"
                                 style="margin-top:14px;">
                             🛒 Buy Now — Secure Checkout
                         </button>
@@ -139,15 +136,12 @@ include APB_DIR . 'templates/_header.php';
     </div>
 </section>
 
-<?php include APB_DIR . 'templates/_footer.php'; ?>
-
 <!-- ═══════════════════════════════════════════════════ -->
-<!-- CHECKOUT MODAL                                       -->
+<!-- CHECKOUT MODAL — must be BEFORE footer/wp_footer()  -->
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="apb-checkout-overlay" class="apb-modal-overlay" style="display:none;" aria-modal="true" role="dialog">
     <div class="apb-modal apb-checkout-modal">
 
-        <!-- Header -->
         <div class="apb-modal-header">
             <div>
                 <span class="apb-modal-label">Secure Checkout</span>
@@ -156,7 +150,6 @@ include APB_DIR . 'templates/_header.php';
             <button class="apb-modal-close" id="apb-modal-close" aria-label="Close">✕</button>
         </div>
 
-        <!-- Commodity Summary -->
         <div class="apb-checkout-summary">
             <img id="apb-summary-img" src="" alt="" class="apb-summary-img">
             <div>
@@ -165,7 +158,6 @@ include APB_DIR . 'templates/_header.php';
             </div>
         </div>
 
-        <!-- FORM -->
         <form id="apb-checkout-form" autocomplete="on">
 
             <div class="apb-checkout-section-title">📦 Order Details</div>
@@ -212,7 +204,6 @@ include APB_DIR . 'templates/_header.php';
                 <input type="text" id="apb-delivery-address" name="delivery" class="apb-input" placeholder="e.g. Rotterdam, Netherlands" required>
             </div>
 
-            <!-- TRUST BADGES -->
             <div class="apb-trust-row">
                 <span>🔒 SSL Encrypted</span>
                 <span>💳 Flutterwave Secured</span>
@@ -235,7 +226,7 @@ include APB_DIR . 'templates/_header.php';
 </div>
 
 <!-- ═══════════════════════════════════════════════════ -->
-<!-- THANK YOU MODAL                                      -->
+<!-- THANK YOU MODAL — must be BEFORE footer/wp_footer() -->
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="apb-thankyou-overlay" class="apb-modal-overlay" style="display:none;" aria-modal="true" role="dialog">
     <div class="apb-modal apb-thankyou-modal">
@@ -249,39 +240,19 @@ include APB_DIR . 'templates/_header.php';
             </p>
 
             <div class="apb-order-receipt" id="apb-order-receipt">
-                <div class="apb-receipt-row">
-                    <span>Commodity</span><span id="apb-receipt-commodity">—</span>
-                </div>
-                <div class="apb-receipt-row">
-                    <span>Quantity</span><span id="apb-receipt-quantity">—</span>
-                </div>
-                <div class="apb-receipt-row">
-                    <span>Amount Paid</span><span id="apb-receipt-amount" style="color:var(--c-primary);font-weight:700;">—</span>
-                </div>
-                <div class="apb-receipt-row">
-                    <span>Reference</span><span id="apb-receipt-ref" style="font-size:12px;color:var(--c-muted);">—</span>
-                </div>
+                <div class="apb-receipt-row"><span>Commodity</span><span id="apb-receipt-commodity">—</span></div>
+                <div class="apb-receipt-row"><span>Quantity</span><span id="apb-receipt-quantity">—</span></div>
+                <div class="apb-receipt-row"><span>Amount Paid</span><span id="apb-receipt-amount" style="color:var(--c-primary);font-weight:700;">—</span></div>
+                <div class="apb-receipt-row"><span>Reference</span><span id="apb-receipt-ref" style="font-size:12px;color:var(--c-muted);">—</span></div>
             </div>
 
             <div class="apb-thankyou-steps">
                 <h4>What Happens Next?</h4>
                 <ul>
-                    <li>
-                        <svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                        A confirmation email has been sent to your inbox
-                    </li>
-                    <li>
-                        <svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                        Our trade team will contact you within 24 hours
-                    </li>
-                    <li>
-                        <svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                        Quality inspection and shipping will be coordinated
-                    </li>
-                    <li>
-                        <svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                        Full export documentation will be prepared for you
-                    </li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>A confirmation email has been sent to your inbox</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Our trade team will contact you within 24 hours</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Quality inspection and shipping will be coordinated</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" stroke="#22c55e" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Full export documentation will be prepared for you</li>
                 </ul>
             </div>
 
@@ -300,5 +271,8 @@ include APB_DIR . 'templates/_header.php';
     </div>
 </div>
 
-<!-- Flutterwave Inline JS -->
-<script src="https://checkout.flutterwave.com/v3.js"></script>
+<?php
+// Footer (contains wp_footer() which outputs enqueued scripts, then </body></html>)
+// Modals MUST be above this line so they exist in DOM when bundle.js runs
+include APB_DIR . 'templates/_footer.php';
+?>
